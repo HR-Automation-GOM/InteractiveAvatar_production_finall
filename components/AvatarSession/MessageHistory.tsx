@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from 'react';
 
-import { useMessageHistory, MessageSender } from "../logic";
+import { useMessageHistory, MessageSender } from '../logic';
 
 export const MessageHistory: React.FC = () => {
   const { messages } = useMessageHistory();
@@ -24,12 +24,12 @@ export const MessageHistory: React.FC = () => {
           key={message.id}
           className={`flex flex-col gap-1 max-w-[350px] ${
             message.sender === MessageSender.CLIENT
-              ? "self-end items-end"
-              : "self-start items-start"
+              ? 'self-end items-end'
+              : 'self-start items-start'
           }`}
         >
           <p className="text-xs text-zinc-400">
-            {message.sender === MessageSender.AVATAR ? "Avatar" : "You"}
+            {message.sender === MessageSender.AVATAR ? 'Avatar' : 'You'}
           </p>
           <p className="text-sm">{message.content}</p>
         </div>

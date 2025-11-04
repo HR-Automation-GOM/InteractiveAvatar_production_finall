@@ -1,6 +1,6 @@
-import { useCallback } from "react";
+import { useCallback } from 'react';
 
-import { useStreamingAvatarContext } from "./context";
+import { useStreamingAvatarContext } from './context';
 
 export const useInterrupt = () => {
   const { avatarRef } = useStreamingAvatarContext();

@@ -1,4 +1,4 @@
-import { useStreamingAvatarContext } from "./context";
+import { useStreamingAvatarContext } from './context';
 
 export const useMessageHistory = () => {
   const { messages } = useStreamingAvatarContext();

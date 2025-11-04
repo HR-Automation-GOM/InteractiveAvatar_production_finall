@@ -1,34 +1,28 @@
-import "@/styles/globals.css";
-import { Metadata } from "next";
-import { Fira_Code as FontMono, Inter as FontSans } from "next/font/google";
-
-import NavBar from "@/components/NavBar";
+import '@/styles/globals.css';
+import { Metadata } from 'next';
+import { Fira_Code as FontMono, Inter as FontSans } from 'next/font/google';
 
 const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+  subsets: ['latin'],
+  variable: '--font-sans',
 });
 
 const fontMono = FontMono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "HeyGen Interactive Avatar SDK Demo",
+    default: 'HeyGen Interactive Avatar SDK Demo',
     template: `%s - HeyGen Interactive Avatar SDK Demo`,
   },
   icons: {
-    icon: "/heygen-logo.png",
+    icon: '/heygen-logo.png',
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       suppressHydrationWarning
@@ -37,10 +31,8 @@ export default function RootLayout({
     >
       <head />
       <body className="min-h-screen bg-black text-white">
-        <main className="relative flex flex-col gap-6 h-screen w-screen">
-          <NavBar />
-          {children}
-        </main>
+        {/* Render children directly to allow for a true full-screen app layout */}
+        {children}
       </body>
     </html>
   );

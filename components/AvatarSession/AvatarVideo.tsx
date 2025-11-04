@@ -1,11 +1,11 @@
-import React, { forwardRef } from "react";
-import { ConnectionQuality } from "@heygen/streaming-avatar";
+import React, { forwardRef } from 'react';
+import { ConnectionQuality } from '@heygen/streaming-avatar';
 
-import { useConnectionQuality } from "../logic/useConnectionQuality";
-import { useStreamingAvatarSession } from "../logic/useStreamingAvatarSession";
-import { StreamingAvatarSessionState } from "../logic";
-import { CloseIcon } from "../Icons";
-import { Button } from "../Button";
+import { useConnectionQuality } from '../logic/useConnectionQuality';
+import { useStreamingAvatarSession } from '../logic/useStreamingAvatarSession';
+import { StreamingAvatarSessionState } from '../logic';
+import { CloseIcon } from '../Icons';
+import { Button } from '../Button';
 
 export const AvatarVideo = forwardRef<HTMLVideoElement>(({}, ref) => {
   const { sessionState, stopAvatar } = useStreamingAvatarSession();
@@ -33,9 +33,9 @@ export const AvatarVideo = forwardRef<HTMLVideoElement>(({}, ref) => {
         autoPlay
         playsInline
         style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "contain",
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
         }}
       >
         <track kind="captions" />
@@ -48,4 +48,4 @@ export const AvatarVideo = forwardRef<HTMLVideoElement>(({}, ref) => {
     </>
   );
 });
-AvatarVideo.displayName = "AvatarVideo";
+AvatarVideo.displayName = 'AvatarVideo';

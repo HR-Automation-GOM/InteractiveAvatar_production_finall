@@ -2,18 +2,18 @@ import StreamingAvatar, {
   ConnectionQuality,
   StreamingTalkingMessageEvent,
   UserTalkingMessageEvent,
-} from "@heygen/streaming-avatar";
-import React, { useRef, useState } from "react";
+} from '@heygen/streaming-avatar';
+import React, { useRef, useState } from 'react';
 
 export enum StreamingAvatarSessionState {
-  INACTIVE = "inactive",
-  CONNECTING = "connecting",
-  CONNECTED = "connected",
+  INACTIVE = 'inactive',
+  CONNECTING = 'connecting',
+  CONNECTED = 'connected',
 }
 
 export enum MessageSender {
-  CLIENT = "CLIENT",
-  AVATAR = "AVATAR",
+  CLIENT = 'CLIENT',
+  AVATAR = 'AVATAR',
 }
 
 export interface Message {
@@ -40,16 +40,8 @@ type StreamingAvatarContextProps = {
 
   messages: Message[];
   clearMessages: () => void;
-  handleUserTalkingMessage: ({
-    detail,
-  }: {
-    detail: UserTalkingMessageEvent;
-  }) => void;
-  handleStreamingTalkingMessage: ({
-    detail,
-  }: {
-    detail: StreamingTalkingMessageEvent;
-  }) => void;
+  handleUserTalkingMessage: ({ detail }: { detail: UserTalkingMessageEvent }) => void;
+  handleStreamingTalkingMessage: ({ detail }: { detail: StreamingTalkingMessageEvent }) => void;
   handleEndMessage: () => void;
 
   isListening: boolean;
@@ -63,39 +55,35 @@ type StreamingAvatarContextProps = {
   setConnectionQuality: (connectionQuality: ConnectionQuality) => void;
 };
 
-const StreamingAvatarContext = React.createContext<StreamingAvatarContextProps>(
-  {
-    avatarRef: { current: null },
-    isMuted: true,
-    setIsMuted: () => {},
-    isVoiceChatLoading: false,
-    setIsVoiceChatLoading: () => {},
-    sessionState: StreamingAvatarSessionState.INACTIVE,
-    setSessionState: () => {},
-    isVoiceChatActive: false,
-    setIsVoiceChatActive: () => {},
-    stream: null,
-    setStream: () => {},
-    messages: [],
-    clearMessages: () => {},
-    handleUserTalkingMessage: () => {},
-    handleStreamingTalkingMessage: () => {},
-    handleEndMessage: () => {},
-    isListening: false,
-    setIsListening: () => {},
-    isUserTalking: false,
-    setIsUserTalking: () => {},
-    isAvatarTalking: false,
-    setIsAvatarTalking: () => {},
-    connectionQuality: ConnectionQuality.UNKNOWN,
-    setConnectionQuality: () => {},
-  },
-);
+const StreamingAvatarContext = React.createContext<StreamingAvatarContextProps>({
+  avatarRef: { current: null },
+  isMuted: true,
+  setIsMuted: () => {},
+  isVoiceChatLoading: false,
+  setIsVoiceChatLoading: () => {},
+  sessionState: StreamingAvatarSessionState.INACTIVE,
+  setSessionState: () => {},
+  isVoiceChatActive: false,
+  setIsVoiceChatActive: () => {},
+  stream: null,
+  setStream: () => {},
+  messages: [],
+  clearMessages: () => {},
+  handleUserTalkingMessage: () => {},
+  handleStreamingTalkingMessage: () => {},
+  handleEndMessage: () => {},
+  isListening: false,
+  setIsListening: () => {},
+  isUserTalking: false,
+  setIsUserTalking: () => {},
+  isAvatarTalking: false,
+  setIsAvatarTalking: () => {},
+  connectionQuality: ConnectionQuality.UNKNOWN,
+  setConnectionQuality: () => {},
+});
 
 const useStreamingAvatarSessionState = () => {
-  const [sessionState, setSessionState] = useState(
-    StreamingAvatarSessionState.INACTIVE,
-  );
+  const [sessionState, setSessionState] = useState(StreamingAvatarSessionState.INACTIVE);
   const [stream, setStream] = useState<MediaStream | null>(null);
 
   return {
@@ -125,17 +113,13 @@ const useStreamingAvatarMessageState = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const currentSenderRef = useRef<MessageSender | null>(null);
 
-  const handleUserTalkingMessage = ({
-    detail,
-  }: {
-    detail: UserTalkingMessageEvent;
-  }) => {
+  const handleUserTalkingMessage = ({ detail }: { detail: UserTalkingMessageEvent }) => {
     if (currentSenderRef.current === MessageSender.CLIENT) {
       setMessages((prev) => [
         ...prev.slice(0, -1),
         {
           ...prev[prev.length - 1],
-          content: [prev[prev.length - 1].content, detail.message].join(""),
+          content: [prev[prev.length - 1].content, detail.message].join(''),
         },
       ]);
     } else {
@@ -151,17 +135,13 @@ const useStreamingAvatarMessageState = () => {
     }
   };
 
-  const handleStreamingTalkingMessage = ({
-    detail,
-  }: {
-    detail: StreamingTalkingMessageEvent;
-  }) => {
+  const handleStreamingTalkingMessage = ({ detail }: { detail: StreamingTalkingMessageEvent }) => {
     if (currentSenderRef.current === MessageSender.AVATAR) {
       setMessages((prev) => [
         ...prev.slice(0, -1),
         {
           ...prev[prev.length - 1],
-          content: [prev[prev.length - 1].content, detail.message].join(""),
+          content: [prev[prev.length - 1].content, detail.message].join(''),
         },
       ]);
     } else {
@@ -212,9 +192,7 @@ const useStreamingAvatarTalkingState = () => {
 };
 
 const useStreamingAvatarConnectionQualityState = () => {
-  const [connectionQuality, setConnectionQuality] = useState(
-    ConnectionQuality.UNKNOWN,
-  );
+  const [connectionQuality, setConnectionQuality] = useState(ConnectionQuality.UNKNOWN);
 
   return { connectionQuality, setConnectionQuality };
 };

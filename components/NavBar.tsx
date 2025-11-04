@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import Link from "next/link";
+import Link from 'next/link';
 
-import { GithubIcon, HeyGenLogo } from "./Icons";
+import { GithubIcon, HeyGenLogo } from './Icons';
 
 export default function NavBar() {
   return (
@@ -19,22 +19,13 @@ export default function NavBar() {
           </div>
         </div>
         <div className="flex flex-row items-center gap-6">
-          <Link
-            href="https://labs.heygen.com/interactive-avatar"
-            target="_blank"
-          >
+          <Link href="https://labs.heygen.com/interactive-avatar" target="_blank">
             Avatars
           </Link>
-          <Link
-            href="https://docs.heygen.com/reference/list-voices-v2"
-            target="_blank"
-          >
+          <Link href="https://docs.heygen.com/reference/list-voices-v2" target="_blank">
             Voices
           </Link>
-          <Link
-            href="https://docs.heygen.com/reference/new-session-copy"
-            target="_blank"
-          >
+          <Link href="https://docs.heygen.com/reference/new-session-copy" target="_blank">
             API Docs
           </Link>
           <Link

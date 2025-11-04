@@ -1,7 +1,7 @@
-import { TaskMode, TaskType } from "@heygen/streaming-avatar";
-import { useCallback } from "react";
+import { TaskMode, TaskType } from '@heygen/streaming-avatar';
+import { useCallback } from 'react';
 
-import { useStreamingAvatarContext } from "./context";
+import { useStreamingAvatarContext } from './context';
 
 export const useTextChat = () => {
   const { avatarRef } = useStreamingAvatarContext();
@@ -15,7 +15,7 @@ export const useTextChat = () => {
         taskMode: TaskMode.ASYNC,
       });
     },
-    [avatarRef],
+    [avatarRef]
   );
 
   const sendMessageSync = useCallback(
@@ -28,7 +28,7 @@ export const useTextChat = () => {
         taskMode: TaskMode.SYNC,
       });
     },
-    [avatarRef],
+    [avatarRef]
   );
 
   const repeatMessage = useCallback(
@@ -41,7 +41,7 @@ export const useTextChat = () => {
         taskMode: TaskMode.ASYNC,
       });
     },
-    [avatarRef],
+    [avatarRef]
   );
 
   const repeatMessageSync = useCallback(
@@ -54,7 +54,7 @@ export const useTextChat = () => {
         taskMode: TaskMode.SYNC,
       });
     },
-    [avatarRef],
+    [avatarRef]
   );
 
   return {

@@ -1,10 +1,9 @@
-import { useCallback } from "react";
+import { useCallback } from 'react';
 
-import { useStreamingAvatarContext } from "./context";
+import { useStreamingAvatarContext } from './context';
 
 export const useConversationState = () => {
-  const { avatarRef, isAvatarTalking, isUserTalking, isListening } =
-    useStreamingAvatarContext();
+  const { avatarRef, isAvatarTalking, isUserTalking, isListening } = useStreamingAvatarContext();
 
   const startListening = useCallback(() => {
     if (!avatarRef.current) return;

@@ -9,7 +9,7 @@ import nextPlugin from '@next/eslint-plugin-next';
 
 export default [
   {
-    ignores: ['.next', 'node_modules']
+    ignores: ['.next', 'node_modules'],
   },
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
@@ -35,12 +35,12 @@ export default [
     },
     plugins: {
       '@typescript-eslint': tseslint,
-      'react': reactPlugin,
+      react: reactPlugin,
       'react-hooks': reactHooksPlugin,
       'unused-imports': unusedImports,
-      'prettier': prettierPlugin,
-      'import': importPlugin,
-      'next': nextPlugin,
+      prettier: prettierPlugin,
+      import: importPlugin,
+      next: nextPlugin,
     },
     settings: {
       react: {

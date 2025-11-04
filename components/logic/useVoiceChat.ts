@@ -1,6 +1,6 @@
-import { useCallback } from "react";
+import { useCallback } from 'react';
 
-import { useStreamingAvatarContext } from "./context";
+import { useStreamingAvatarContext } from './context';
 
 export const useVoiceChat = () => {
   const {
@@ -24,7 +24,7 @@ export const useVoiceChat = () => {
       setIsVoiceChatActive(true);
       setIsMuted(!!isInputAudioMuted);
     },
-    [avatarRef, setIsMuted, setIsVoiceChatActive, setIsVoiceChatLoading],
+    [avatarRef, setIsMuted, setIsVoiceChatActive, setIsVoiceChatLoading]
   );
 
   const stopVoiceChat = useCallback(() => {
@@ -46,11 +46,20 @@ export const useVoiceChat = () => {
     setIsMuted(false);
   }, [avatarRef, setIsMuted]);
 
+  const toggleMute = useCallback(() => {
+    if (isMuted) {
+      unmuteInputAudio();
+    } else {
+      muteInputAudio();
+    }
+  }, [isMuted, muteInputAudio, unmuteInputAudio]);
+
   return {
     startVoiceChat,
     stopVoiceChat,
     muteInputAudio,
     unmuteInputAudio,
+    toggleMute,
     isMuted,
     isVoiceChatActive,
     isVoiceChatLoading,
